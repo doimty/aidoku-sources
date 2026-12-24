@@ -59,3 +59,10 @@
 - ✅ zh.kanman v2：搜索改走 m.kanman.com，列表/详情/章节 API 验证 200。
 - ❌ 保留未删：zh.mycomic、zh.hanime1（Cloudflare IP 封锁/挑战，无镜像，legacy SDK 不支持 WebView 验证，真机可能可开）；zh.kukanmanhua、zh.36mh、zh.qiruiyaoye、zh.gufengmh（域名失效/过期/注销，站死）；zh.happymh（DNS 撤除，站方下线，待复活）。
 - 批次 C（bakamh/manhuadb/gmh8/wnacg/yandanshe/se8/manhuagui）深修中。
+
+## 深修批次 C（2026-12-24）
+
+- ✅ zh.wnacg v5：wnacg01.cc 域名死，换 www.wnacg.com，加可改址设置（发布页 wnacglink.com）。
+- ✅ zh.bakamh v3：站搬家更名 MIWU迷雾漫画 miwumh.com，路径/选择器更新；⚠️ 章节页登录锁，页列表可能为空，列表/详情/目录可用。
+- ✅ zh.manhuagui v6：站存活，本机出口被封；加简/繁镜像 www/tw.mhgui.com 设置，本机不可验，待真机。
+- ❌ 保留未删：zh.manhuadb（域名被劫持跳博彩）、zh.gmh8（站亡）、zh.yandanshe（域名过期易主）、zh.se8（疑地域掐断，se8.lat 疑第三方镜像未重指向）。

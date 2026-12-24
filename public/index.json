@@ -74,10 +74,10 @@
   {
     "id": "zh.manhuagui",
     "name": "ManHuaGui",
-    "file": "zh.manhuagui-v5.aix",
-    "icon": "zh.manhuagui-v5.png",
+    "file": "zh.manhuagui-v6.aix",
+    "icon": "zh.manhuagui-v6.png",
     "lang": "zh",
-    "version": 5,
+    "version": 6,
     "nsfw": 1
   },
   {
@@ -218,10 +218,10 @@
   {
     "id": "zh.bakamh",
     "name": "巴卡漫画",
-    "file": "zh.bakamh-v2.aix",
-    "icon": "zh.bakamh-v2.png",
+    "file": "zh.bakamh-v3.aix",
+    "icon": "zh.bakamh-v3.png",
     "lang": "zh",
-    "version": 2,
+    "version": 3,
     "nsfw": 2
   },
   {
@@ -326,10 +326,10 @@
   {
     "id": "zh.wnacg",
     "name": "绅士漫画",
-    "file": "zh.wnacg-v4.aix",
-    "icon": "zh.wnacg-v4.png",
+    "file": "zh.wnacg-v5.aix",
+    "icon": "zh.wnacg-v5.png",
     "lang": "zh",
-    "version": 4,
+    "version": 5,
     "nsfw": 2
   },
   {
