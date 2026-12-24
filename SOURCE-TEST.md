@@ -51,3 +51,11 @@
 ## 已修复
 
 - zh.bilicomic / zh.komiic / zh.mycomic：上游 index 版本过期（文件 404），已修正为仓库实际新版 v4/v3/v2 纳入，源站测试可达（bilicomic、komiic 200；mycomic 403 防爬）。
+
+## 深修批次 A/B（2026-12-24）
+
+- ✅ zh.18mh v2：换镜像 m.18mhx.com，全链路 200 验证。
+- ✅ zh.baozimh v2 / zh.baozimh1 v6 / zh.baozimanhua v4：包子系换 webmota.com 镜像，API/首页/搜索验证 200。baozimh 已存 mirror 选择的老用户需在源设置里手动切。
+- ✅ zh.kanman v2：搜索改走 m.kanman.com，列表/详情/章节 API 验证 200。
+- ❌ 保留未删：zh.mycomic、zh.hanime1（Cloudflare IP 封锁/挑战，无镜像，legacy SDK 不支持 WebView 验证，真机可能可开）；zh.kukanmanhua、zh.36mh、zh.qiruiyaoye、zh.gufengmh（域名失效/过期/注销，站死）；zh.happymh（DNS 撤除，站方下线，待复活）。
+- 批次 C（bakamh/manhuadb/gmh8/wnacg/yandanshe/se8/manhuagui）深修中。

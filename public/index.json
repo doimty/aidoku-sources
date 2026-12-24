@@ -2,10 +2,10 @@
   {
     "id": "zh.18mh",
     "name": "18漫画",
-    "file": "zh.18mh-v1.aix",
-    "icon": "zh.18mh-v1.png",
+    "file": "zh.18mh-v2.aix",
+    "icon": "zh.18mh-v2.png",
     "lang": "zh",
-    "version": 1,
+    "version": 2,
     "nsfw": 2
   },
   {
@@ -137,19 +137,19 @@
   {
     "id": "zh.baozimh",
     "name": "包子漫画",
-    "file": "zh.baozimh-v1.aix",
-    "icon": "zh.baozimh-v1.png",
+    "file": "zh.baozimh-v2.aix",
+    "icon": "zh.baozimh-v2.png",
     "lang": "zh",
-    "version": 1,
+    "version": 2,
     "nsfw": 1
   },
   {
     "id": "zh.baozimh1",
     "name": "包子漫画1",
-    "file": "zh.baozimh1-v5.aix",
-    "icon": "zh.baozimh1-v5.png",
+    "file": "zh.baozimh1-v6.aix",
+    "icon": "zh.baozimh1-v6.png",
     "lang": "zh",
-    "version": 5,
+    "version": 6,
     "nsfw": 0
   },
   {
@@ -164,10 +164,10 @@
   {
     "id": "zh.baozimanhua",
     "name": "包子漫畫",
-    "file": "zh.baozimanhua-v3.aix",
-    "icon": "zh.baozimanhua-v3.png",
+    "file": "zh.baozimanhua-v4.aix",
+    "icon": "zh.baozimanhua-v4.png",
     "lang": "zh",
-    "version": 3,
+    "version": 4,
     "nsfw": 1
   },
   {
@@ -299,10 +299,10 @@
   {
     "id": "zh.kanman",
     "name": "看漫画",
-    "file": "zh.kanman-v1.aix",
-    "icon": "zh.kanman-v1.png",
+    "file": "zh.kanman-v2.aix",
+    "icon": "zh.kanman-v2.png",
     "lang": "zh",
-    "version": 1,
+    "version": 2,
     "nsfw": 0
   },
   {
