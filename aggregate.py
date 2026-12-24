@@ -85,12 +85,17 @@ def main():
     failures = []
     for priority, (source, base_url) in enumerate(SOURCES):
         try:
-            entries = json.loads(fetch(urljoin(base_url, "index.json")))
+            # Aidoku fetches index.min.json; upstream may update it ahead of
+            # index.json (suiyuran did), so prefer it and fall back.
+            try:
+                entries = json.loads(fetch(urljoin(base_url, "index.min.json")))
+            except Exception:
+                entries = json.loads(fetch(urljoin(base_url, "index.json")))
             if not isinstance(entries, list):
                 raise ValueError("index is not a JSON array")
         except Exception as error:
             stats[source] = {"total": 0, "zh": 0, "error": str(error)}
-            failures.append((source, "index.json", str(error)))
+            failures.append((source, "index.min.json/index.json", str(error)))
             continue
         zh_entries = [entry for entry in entries if isinstance(entry, dict) and entry.get("lang") == "zh"]
         stats[source] = {"total": len(entries), "zh": len(zh_entries)}
@@ -168,7 +173,10 @@ def main():
                     stem = Path(filename).stem
                     suffix = Path(filename).suffix
                     desired = f"{stem}-{content_hash[:10]}{suffix}"
-                (PUBLIC / desired).write_bytes(data)
+                # Aidoku resolves file -> sources/<file>, icon -> icons/<icon>.
+                asset_dir = PUBLIC / ("sources" if field == "file" else "icons")
+                asset_dir.mkdir(parents=True, exist_ok=True)
+                (asset_dir / desired).write_bytes(data)
                 used_content[desired] = content_hash
                 result[field] = desired
             except Exception as error:
@@ -181,12 +189,16 @@ def main():
 
     current_names = set(used_content)
     for stale_name in retained_names - current_names:
-        stale_path = PUBLIC / stale_name
-        if stale_path.is_file():
-            stale_path.unlink()
+        for stale_path in (PUBLIC / stale_name, PUBLIC / "sources" / stale_name, PUBLIC / "icons" / stale_name):
+            if stale_path.is_file():
+                stale_path.unlink()
 
     merged.sort(key=lambda item: str(item.get("name", "")).casefold())
     index_path.write_text(json.dumps(merged, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    # Aidoku actually fetches index.min.json; without it adding the list fails.
+    (PUBLIC / "index.min.json").write_text(
+        json.dumps(merged, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+    )
 
     lines = ["# Aggregation report", "", "## Sources", "", "| Source | Total | Chinese | Status |", "|---|---:|---:|---|"]
     for source, _ in SOURCES:
@@ -208,7 +220,7 @@ def main():
 
     print(f"Aggregated {len(merged)} Chinese sources from {sum(stat['zh'] for stat in stats.values())} candidates.")
     print(f"Recorded {len(conflicts)} dedupe conflicts and {len(failures) + len(asset_failures)} download failures.")
-    print(f"Wrote {index_path} and {ROOT / 'AGGREGATION-REPORT.md'}.")
+    print(f"Wrote {index_path}, {PUBLIC / 'index.min.json'} and {ROOT / 'AGGREGATION-REPORT.md'}.")
     return 1 if failures else 0
 
 
